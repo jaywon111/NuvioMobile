@@ -230,9 +230,10 @@ private suspend fun transferHlsDownload(
                 else -> {
                     var bytes = hlsFetch(hlsResolve(playlistUrl, line), item, client, activeCall)
                     val activeKey = key
-                    if (activeKey?.uri != null) {
-                        val keyBytes = keyCache.getOrPut(activeKey.uri) {
-                            hlsFetch(activeKey.uri, item, client, activeCall)
+                    val keyUri = activeKey?.uri
+                    if (activeKey != null && keyUri != null) {
+                        val keyBytes = keyCache.getOrPut(keyUri) {
+                            hlsFetch(keyUri, item, client, activeCall)
                         }
                         val iv = activeKey.ivHex?.removePrefix("0x")?.removePrefix("0X")
                             ?.let { hex ->
